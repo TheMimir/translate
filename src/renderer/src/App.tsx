@@ -1,11 +1,18 @@
+import { MantineProvider, AppShell } from '@mantine/core'
+import '@mantine/core/styles.css'
+
 function App(): React.JSX.Element {
   return (
-    <div id="app">
-      <header className="app-header">
-        <h1>Translate</h1>
-      </header>
-      <main className="app-main" />
-    </div>
+    <MantineProvider defaultColorScheme="dark">
+      <AppShell header={{ height: 48 }} padding="md">
+        <AppShell.Header
+          style={{ display: 'flex', alignItems: 'center', padding: '0 16px' }}
+        >
+          <h1 style={{ fontSize: 18, fontWeight: 700, margin: 0 }}>Translate</h1>
+        </AppShell.Header>
+        <AppShell.Main />
+      </AppShell>
+    </MantineProvider>
   )
 }
 
