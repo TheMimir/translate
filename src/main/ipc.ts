@@ -1,10 +1,11 @@
 import { ipcMain, dialog, BrowserWindow } from 'electron'
 import { getSettings, setSettings } from './store'
 import { readWorkbook } from './excel'
-import { healthCheck, translateCell } from './llm'
+import { healthCheck, translateCell, translateBatch } from './llm'
 import type { Settings, WorkbookData, TranslateRequest } from '@shared/types'
 
 let currentFilePath: string | null = null
+let batchAbort: AbortController | null = null
 
 export function getCurrentFilePath(): string | null {
   return currentFilePath
@@ -44,5 +45,33 @@ export function registerIpcHandlers(): void {
   ipcMain.handle('llm:translate', async (_e, req: TranslateRequest) => {
     const settings = getSettings()
     return translateCell(req, settings)
+  })
+
+  ipcMain.handle(
+    'llm:translateBatch',
+    async (
+      event,
+      params: { rows: Record<string, string>[]; sourceCol: string; targetCols: string[] }
+    ) => {
+      const settings = getSettings()
+      batchAbort = new AbortController()
+      const result = await translateBatch({
+        rows: params.rows,
+        sourceCol: params.sourceCol,
+        targetCols: params.targetCols,
+        settings,
+        signal: batchAbort.signal,
+        onProgress: (progress) => {
+          event.sender.send('translate:progress', progress)
+        }
+      })
+      batchAbort = null
+      return result
+    }
+  )
+
+  ipcMain.handle('llm:cancelBatch', () => {
+    batchAbort?.abort()
+    batchAbort = null
   })
 }

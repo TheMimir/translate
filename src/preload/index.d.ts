@@ -1,5 +1,5 @@
 import { ElectronAPI } from '@electron-toolkit/preload'
-import type { Settings, WorkbookData, TranslateRequest } from '../shared/types'
+import type { Settings, WorkbookData, TranslateRequest, TranslateProgress } from '../shared/types'
 
 interface TranslateAPI {
   getSettings(): Promise<Settings>
@@ -7,6 +7,13 @@ interface TranslateAPI {
   openFile(): Promise<WorkbookData | null>
   llmHealthCheck(): Promise<boolean>
   translateCell(req: TranslateRequest): Promise<string>
+  translateBatch(params: {
+    rows: Record<string, string>[]
+    sourceCol: string
+    targetCols: string[]
+  }): Promise<Record<string, string>[]>
+  cancelBatch(): Promise<void>
+  onTranslateProgress(cb: (progress: TranslateProgress) => void): () => void
 }
 
 declare global {

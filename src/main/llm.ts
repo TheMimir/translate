@@ -1,5 +1,5 @@
 import OpenAI from 'openai'
-import type { Settings, TranslateRequest } from '@shared/types'
+import type { Settings, TranslateRequest, TranslateProgress } from '@shared/types'
 
 function systemPrompt(sourceLang: string, targetLang: string): string {
   return `You are a professional game localization translator.
@@ -40,4 +40,55 @@ export async function translateCell(req: TranslateRequest, settings: Settings): 
     ]
   })
   return response.choices[0]?.message?.content?.trim() ?? ''
+}
+
+interface BatchParams {
+  rows: Record<string, string>[]
+  sourceCol: string
+  targetCols: string[]
+  settings: Settings
+  onProgress: (progress: TranslateProgress) => void
+  signal: AbortSignal
+}
+
+export async function translateBatch({
+  rows,
+  sourceCol,
+  targetCols,
+  settings,
+  onProgress,
+  signal
+}: BatchParams): Promise<Record<string, string>[]> {
+  const total = rows.length * targetCols.length
+  let done = 0
+  const errors: string[] = []
+  const result = rows.map((r) => ({ ...r }))
+
+  for (let rowIdx = 0; rowIdx < rows.length; rowIdx++) {
+    if (signal.aborted) break
+    const sourceText = rows[rowIdx][sourceCol]
+    if (!sourceText) {
+      done += targetCols.length
+      onProgress({ done, total, currentRow: rowIdx, errors })
+      continue
+    }
+
+    for (const targetCol of targetCols) {
+      if (signal.aborted) break
+      try {
+        const translated = await translateCell(
+          { sourceText, sourceLang: sourceCol, targetLang: targetCol, model: settings.modelId },
+          settings
+        )
+        result[rowIdx][targetCol] = translated
+      } catch (e) {
+        const msg = `Row ${rowIdx + 1}, ${targetCol}: ${e instanceof Error ? e.message : String(e)}`
+        errors.push(msg)
+      }
+      done++
+      onProgress({ done, total, currentRow: rowIdx, errors: [...errors] })
+    }
+  }
+
+  return result
 }

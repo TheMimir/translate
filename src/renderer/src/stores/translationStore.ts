@@ -6,11 +6,17 @@ interface TranslationState {
   sourceCol: string | null
   targetCols: string[]
   progress: TranslateProgress | null
+  translating: boolean
 
   setWorkbook: (data: WorkbookData | null) => void
   setSourceCol: (col: string | null) => void
   setTargetCols: (cols: string[]) => void
   setProgress: (progress: TranslateProgress | null) => void
+  startProgress: (total: number) => void
+  updateProgress: (done: number, currentRow: number) => void
+  finishProgress: () => void
+  appendError: (error: string) => void
+  updateCell: (rowIdx: number, colName: string, value: string) => void
 }
 
 export const useTranslationStore = create<TranslationState>((set) => ({
@@ -18,9 +24,33 @@ export const useTranslationStore = create<TranslationState>((set) => ({
   sourceCol: null,
   targetCols: [],
   progress: null,
+  translating: false,
 
   setWorkbook: (data): void => set({ workbook: data }),
   setSourceCol: (col): void => set({ sourceCol: col }),
   setTargetCols: (cols): void => set({ targetCols: cols }),
-  setProgress: (progress): void => set({ progress })
+  setProgress: (progress): void => set({ progress }),
+
+  startProgress: (total): void =>
+    set({ translating: true, progress: { done: 0, total, currentRow: 0, errors: [] } }),
+
+  updateProgress: (done, currentRow): void =>
+    set((s) => ({
+      progress: s.progress ? { ...s.progress, done, currentRow } : null
+    })),
+
+  finishProgress: (): void => set({ translating: false }),
+
+  appendError: (error): void =>
+    set((s) => ({
+      progress: s.progress ? { ...s.progress, errors: [...s.progress.errors, error] } : null
+    })),
+
+  updateCell: (rowIdx, colName, value): void =>
+    set((s) => {
+      if (!s.workbook) return s
+      const rows = [...s.workbook.rows]
+      rows[rowIdx] = { ...rows[rowIdx], [colName]: value }
+      return { workbook: { ...s.workbook, rows } }
+    })
 }))

@@ -1,6 +1,6 @@
 import { contextBridge, ipcRenderer } from 'electron'
 import { electronAPI } from '@electron-toolkit/preload'
-import type { Settings, WorkbookData, TranslateRequest } from '@shared/types'
+import type { Settings, WorkbookData, TranslateRequest, TranslateProgress } from '@shared/types'
 
 const api = {
   getSettings: (): Promise<Settings> => ipcRenderer.invoke('settings:get'),
@@ -9,7 +9,18 @@ const api = {
   openFile: (): Promise<WorkbookData | null> => ipcRenderer.invoke('file:open'),
   llmHealthCheck: (): Promise<boolean> => ipcRenderer.invoke('llm:health'),
   translateCell: (req: TranslateRequest): Promise<string> =>
-    ipcRenderer.invoke('llm:translate', req)
+    ipcRenderer.invoke('llm:translate', req),
+  translateBatch: (params: {
+    rows: Record<string, string>[]
+    sourceCol: string
+    targetCols: string[]
+  }): Promise<Record<string, string>[]> => ipcRenderer.invoke('llm:translateBatch', params),
+  cancelBatch: (): Promise<void> => ipcRenderer.invoke('llm:cancelBatch'),
+  onTranslateProgress: (cb: (progress: TranslateProgress) => void): (() => void) => {
+    const handler = (_e: Electron.IpcRendererEvent, progress: TranslateProgress): void => cb(progress)
+    ipcRenderer.on('translate:progress', handler)
+    return () => ipcRenderer.removeListener('translate:progress', handler)
+  }
 }
 
 if (process.contextIsolated) {
