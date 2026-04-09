@@ -1,8 +1,8 @@
 import { ipcMain, dialog, BrowserWindow } from 'electron'
 import { getSettings, setSettings } from './store'
 import { readWorkbook } from './excel'
-import { healthCheck } from './llm'
-import type { Settings, WorkbookData } from '@shared/types'
+import { healthCheck, translateCell } from './llm'
+import type { Settings, WorkbookData, TranslateRequest } from '@shared/types'
 
 let currentFilePath: string | null = null
 
@@ -39,5 +39,10 @@ export function registerIpcHandlers(): void {
   ipcMain.handle('llm:health', async () => {
     const settings = getSettings()
     return healthCheck(settings)
+  })
+
+  ipcMain.handle('llm:translate', async (_e, req: TranslateRequest) => {
+    const settings = getSettings()
+    return translateCell(req, settings)
   })
 }

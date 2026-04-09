@@ -1,13 +1,15 @@
 import { contextBridge, ipcRenderer } from 'electron'
 import { electronAPI } from '@electron-toolkit/preload'
-import type { Settings, WorkbookData } from '@shared/types'
+import type { Settings, WorkbookData, TranslateRequest } from '@shared/types'
 
 const api = {
   getSettings: (): Promise<Settings> => ipcRenderer.invoke('settings:get'),
   setSettings: (partial: Partial<Settings>): Promise<Settings> =>
     ipcRenderer.invoke('settings:set', partial),
   openFile: (): Promise<WorkbookData | null> => ipcRenderer.invoke('file:open'),
-  llmHealthCheck: (): Promise<boolean> => ipcRenderer.invoke('llm:health')
+  llmHealthCheck: (): Promise<boolean> => ipcRenderer.invoke('llm:health'),
+  translateCell: (req: TranslateRequest): Promise<string> =>
+    ipcRenderer.invoke('llm:translate', req)
 }
 
 if (process.contextIsolated) {
