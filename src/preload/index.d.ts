@@ -1,9 +1,10 @@
 import { ElectronAPI } from '@electron-toolkit/preload'
-import type { Settings } from '../shared/types'
+import type { Settings, WorkbookData } from '../shared/types'
 
 interface TranslateAPI {
   getSettings(): Promise<Settings>
   setSettings(partial: Partial<Settings>): Promise<Settings>
+  openFile(): Promise<WorkbookData | null>
 }
 
 declare global {

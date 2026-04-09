@@ -1,11 +1,12 @@
 import { contextBridge, ipcRenderer } from 'electron'
 import { electronAPI } from '@electron-toolkit/preload'
-import type { Settings } from '@shared/types'
+import type { Settings, WorkbookData } from '@shared/types'
 
 const api = {
   getSettings: (): Promise<Settings> => ipcRenderer.invoke('settings:get'),
   setSettings: (partial: Partial<Settings>): Promise<Settings> =>
-    ipcRenderer.invoke('settings:set', partial)
+    ipcRenderer.invoke('settings:set', partial),
+  openFile: (): Promise<WorkbookData | null> => ipcRenderer.invoke('file:open')
 }
 
 if (process.contextIsolated) {

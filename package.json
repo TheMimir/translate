@@ -27,6 +27,7 @@
     "@mantine/hooks": "^7.17.8",
     "@mantine/notifications": "^7.17.8",
     "electron-store": "^11.0.2",
+    "exceljs": "^4.4.0",
     "zustand": "^5.0.12"
   },
   "devDependencies": {

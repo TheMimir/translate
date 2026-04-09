@@ -1,8 +1,37 @@
-import { ipcMain } from 'electron'
+import { ipcMain, dialog, BrowserWindow } from 'electron'
 import { getSettings, setSettings } from './store'
-import type { Settings } from '@shared/types'
+import { readWorkbook } from './excel'
+import type { Settings, WorkbookData } from '@shared/types'
+
+let currentFilePath: string | null = null
+
+export function getCurrentFilePath(): string | null {
+  return currentFilePath
+}
 
 export function registerIpcHandlers(): void {
   ipcMain.handle('settings:get', () => getSettings())
   ipcMain.handle('settings:set', (_e, partial: Partial<Settings>) => setSettings(partial))
+
+  ipcMain.handle('file:open', async (): Promise<WorkbookData | null> => {
+    const win = BrowserWindow.getFocusedWindow()
+    if (!win) return null
+
+    const result = await dialog.showOpenDialog(win, {
+      filters: [{ name: 'Excel', extensions: ['xlsx', 'xls'] }],
+      properties: ['openFile']
+    })
+
+    if (result.canceled || result.filePaths.length === 0) return null
+
+    const filePath = result.filePaths[0]
+    currentFilePath = filePath
+    const data = await readWorkbook(filePath)
+
+    const settings = getSettings()
+    const recent = [filePath, ...settings.recentFiles.filter((f) => f !== filePath)].slice(0, 10)
+    setSettings({ recentFiles: recent })
+
+    return data
+  })
 }
