@@ -1,17 +1,25 @@
-import { MantineProvider, AppShell } from '@mantine/core'
+import { useState } from 'react'
+import { MantineProvider, AppShell, ActionIcon } from '@mantine/core'
 import '@mantine/core/styles.css'
+import { SettingsDialog } from './components/SettingsDialog'
 
 function App(): React.JSX.Element {
+  const [settingsOpened, setSettingsOpened] = useState(false)
+
   return (
     <MantineProvider defaultColorScheme="dark">
       <AppShell header={{ height: 48 }} padding="md">
         <AppShell.Header
-          style={{ display: 'flex', alignItems: 'center', padding: '0 16px' }}
+          style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 16px' }}
         >
           <h1 style={{ fontSize: 18, fontWeight: 700, margin: 0 }}>Translate</h1>
+          <ActionIcon variant="subtle" onClick={() => setSettingsOpened(true)} aria-label="Settings">
+            ⚙
+          </ActionIcon>
         </AppShell.Header>
         <AppShell.Main />
       </AppShell>
+      <SettingsDialog opened={settingsOpened} onClose={() => setSettingsOpened(false)} />
     </MantineProvider>
   )
 }
