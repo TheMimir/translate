@@ -7,6 +7,7 @@ interface TranslationState {
   targetCols: string[]
   progress: TranslateProgress | null
   translating: boolean
+  dirtyCells: Set<string>
 
   setWorkbook: (data: WorkbookData | null) => void
   setSourceCol: (col: string | null) => void
@@ -17,6 +18,7 @@ interface TranslationState {
   finishProgress: () => void
   appendError: (error: string) => void
   updateCell: (rowIdx: number, colName: string, value: string) => void
+  clearDirty: () => void
 }
 
 export const useTranslationStore = create<TranslationState>((set) => ({
@@ -25,6 +27,7 @@ export const useTranslationStore = create<TranslationState>((set) => ({
   targetCols: [],
   progress: null,
   translating: false,
+  dirtyCells: new Set(),
 
   setWorkbook: (data): void => set({ workbook: data }),
   setSourceCol: (col): void => set({ sourceCol: col }),
@@ -51,6 +54,10 @@ export const useTranslationStore = create<TranslationState>((set) => ({
       if (!s.workbook) return s
       const rows = [...s.workbook.rows]
       rows[rowIdx] = { ...rows[rowIdx], [colName]: value }
-      return { workbook: { ...s.workbook, rows } }
-    })
+      const dirtyCells = new Set(s.dirtyCells)
+      dirtyCells.add(`${rowIdx}:${colName}`)
+      return { workbook: { ...s.workbook, rows }, dirtyCells }
+    }),
+
+  clearDirty: (): void => set({ dirtyCells: new Set() })
 }))

@@ -13,6 +13,7 @@ export function FileToolbar(): React.JSX.Element {
   const updateProgress = useTranslationStore((s) => s.updateProgress)
   const finishProgress = useTranslationStore((s) => s.finishProgress)
   const appendError = useTranslationStore((s) => s.appendError)
+  const clearDirty = useTranslationStore((s) => s.clearDirty)
 
   useEffect(() => {
     const cleanup = window.api.onTranslateProgress((p) => {
@@ -52,12 +53,14 @@ export function FileToolbar(): React.JSX.Element {
 
   const handleSave = async (): Promise<void> => {
     if (!workbook) return
-    await window.api.saveFile(workbook)
+    const ok = await window.api.saveFile(workbook)
+    if (ok) clearDirty()
   }
 
   const handleSaveAs = async (): Promise<void> => {
     if (!workbook) return
-    await window.api.saveFileAs(workbook)
+    const ok = await window.api.saveFileAs(workbook)
+    if (ok) clearDirty()
   }
 
   const canTranslate = workbook && sourceCol && targetCols.length > 0 && !translating
