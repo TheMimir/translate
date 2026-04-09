@@ -7,6 +7,8 @@ const api = {
   setSettings: (partial: Partial<Settings>): Promise<Settings> =>
     ipcRenderer.invoke('settings:set', partial),
   openFile: (): Promise<WorkbookData | null> => ipcRenderer.invoke('file:open'),
+  saveFile: (data: WorkbookData): Promise<boolean> => ipcRenderer.invoke('file:save', data),
+  saveFileAs: (data: WorkbookData): Promise<boolean> => ipcRenderer.invoke('file:saveAs', data),
   llmHealthCheck: (): Promise<boolean> => ipcRenderer.invoke('llm:health'),
   translateCell: (req: TranslateRequest): Promise<string> =>
     ipcRenderer.invoke('llm:translate', req),

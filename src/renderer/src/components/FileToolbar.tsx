@@ -50,12 +50,24 @@ export function FileToolbar(): React.JSX.Element {
     window.api.cancelBatch()
   }
 
+  const handleSave = async (): Promise<void> => {
+    if (!workbook) return
+    await window.api.saveFile(workbook)
+  }
+
+  const handleSaveAs = async (): Promise<void> => {
+    if (!workbook) return
+    await window.api.saveFileAs(workbook)
+  }
+
   const canTranslate = workbook && sourceCol && targetCols.length > 0 && !translating
   const pct = progress && progress.total > 0 ? (progress.done / progress.total) * 100 : 0
 
   return (
     <Group gap="sm" mb="sm" align="center">
       <Button variant="default" onClick={handleOpen} disabled={translating}>열기</Button>
+      <Button variant="default" onClick={handleSave} disabled={!workbook || translating}>저장</Button>
+      <Button variant="default" onClick={handleSaveAs} disabled={!workbook || translating}>다른 이름으로 저장</Button>
       <Button onClick={handleTranslate} disabled={!canTranslate}>번역 실행</Button>
       {translating && (
         <>

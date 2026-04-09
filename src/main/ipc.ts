@@ -1,6 +1,6 @@
 import { ipcMain, dialog, BrowserWindow } from 'electron'
 import { getSettings, setSettings } from './store'
-import { readWorkbook } from './excel'
+import { readWorkbook, writeWorkbook } from './excel'
 import { healthCheck, translateCell, translateBatch } from './llm'
 import type { Settings, WorkbookData, TranslateRequest } from '@shared/types'
 
@@ -73,5 +73,26 @@ export function registerIpcHandlers(): void {
   ipcMain.handle('llm:cancelBatch', () => {
     batchAbort?.abort()
     batchAbort = null
+  })
+
+  ipcMain.handle('file:save', async (_e, data: WorkbookData): Promise<boolean> => {
+    if (!currentFilePath) return false
+    await writeWorkbook(currentFilePath, data)
+    return true
+  })
+
+  ipcMain.handle('file:saveAs', async (_e, data: WorkbookData): Promise<boolean> => {
+    const win = BrowserWindow.getFocusedWindow()
+    if (!win) return false
+
+    const result = await dialog.showSaveDialog(win, {
+      filters: [{ name: 'Excel', extensions: ['xlsx'] }],
+      defaultPath: currentFilePath ?? undefined
+    })
+
+    if (result.canceled || !result.filePath) return false
+    currentFilePath = result.filePath
+    await writeWorkbook(result.filePath, data)
+    return true
   })
 }

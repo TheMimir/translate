@@ -26,3 +26,15 @@ export async function readWorkbook(filePath: string): Promise<WorkbookData> {
 
   return { columns, rows }
 }
+
+export async function writeWorkbook(filePath: string, data: WorkbookData): Promise<void> {
+  const wb = new ExcelJS.Workbook()
+  const sheet = wb.addWorksheet('Sheet1')
+
+  sheet.addRow(data.columns)
+  for (const row of data.rows) {
+    sheet.addRow(data.columns.map((col) => row[col] ?? ''))
+  }
+
+  await wb.xlsx.writeFile(filePath)
+}

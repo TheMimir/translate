@@ -5,6 +5,8 @@ interface TranslateAPI {
   getSettings(): Promise<Settings>
   setSettings(partial: Partial<Settings>): Promise<Settings>
   openFile(): Promise<WorkbookData | null>
+  saveFile(data: WorkbookData): Promise<boolean>
+  saveFileAs(data: WorkbookData): Promise<boolean>
   llmHealthCheck(): Promise<boolean>
   translateCell(req: TranslateRequest): Promise<string>
   translateBatch(params: {
