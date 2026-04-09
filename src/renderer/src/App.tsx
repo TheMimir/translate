@@ -3,6 +3,7 @@ import { MantineProvider, AppShell, ActionIcon } from '@mantine/core'
 import '@mantine/core/styles.css'
 import { SettingsDialog } from './components/SettingsDialog'
 import { FileToolbar } from './components/FileToolbar'
+import { LanguageSelector } from './components/LanguageSelector'
 import { TranslationGrid } from './components/TranslationGrid'
 
 function App(): React.JSX.Element {
@@ -21,6 +22,7 @@ function App(): React.JSX.Element {
         </AppShell.Header>
         <AppShell.Main>
           <FileToolbar />
+          <LanguageSelector />
           <TranslationGrid />
         </AppShell.Main>
       </AppShell>

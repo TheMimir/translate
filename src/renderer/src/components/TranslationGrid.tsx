@@ -5,19 +5,32 @@ import {
   flexRender,
   type ColumnDef
 } from '@tanstack/react-table'
+import { Badge, Group } from '@mantine/core'
 import { useTranslationStore } from '../stores/translationStore'
 
 export function TranslationGrid(): React.JSX.Element {
   const workbook = useTranslationStore((s) => s.workbook)
+  const sourceCol = useTranslationStore((s) => s.sourceCol)
+  const targetCols = useTranslationStore((s) => s.targetCols)
 
   const columns = useMemo<ColumnDef<Record<string, string>>[]>(() => {
     if (!workbook) return []
     return workbook.columns.map((col) => ({
       accessorKey: col,
-      header: col,
+      header: () => {
+        const isSource = col === sourceCol
+        const isTarget = targetCols.includes(col)
+        return (
+          <Group gap={6}>
+            <span>{col}</span>
+            {isSource && <Badge size="xs" color="blue">SRC</Badge>}
+            {isTarget && <Badge size="xs" color="orange">TGT</Badge>}
+          </Group>
+        )
+      },
       cell: (info) => info.getValue() || ''
     }))
-  }, [workbook])
+  }, [workbook, sourceCol, targetCols])
 
   const data = useMemo(() => workbook?.rows ?? [], [workbook])
 
