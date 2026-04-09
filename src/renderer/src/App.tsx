@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { MantineProvider, AppShell, ActionIcon } from '@mantine/core'
 import '@mantine/core/styles.css'
 import { SettingsDialog } from './components/SettingsDialog'
+import { FileToolbar } from './components/FileToolbar'
+import { TranslationGrid } from './components/TranslationGrid'
 
 function App(): React.JSX.Element {
   const [settingsOpened, setSettingsOpened] = useState(false)
@@ -17,7 +19,10 @@ function App(): React.JSX.Element {
             ⚙
           </ActionIcon>
         </AppShell.Header>
-        <AppShell.Main />
+        <AppShell.Main>
+          <FileToolbar />
+          <TranslationGrid />
+        </AppShell.Main>
       </AppShell>
       <SettingsDialog opened={settingsOpened} onClose={() => setSettingsOpened(false)} />
     </MantineProvider>

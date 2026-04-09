@@ -39,3 +39,45 @@ body {
   overflow: auto;
   padding: 16px;
 }
+
+.grid-container {
+  overflow: auto;
+  max-height: calc(100vh - 140px);
+}
+
+.grid-empty {
+  color: var(--ev-c-text-2);
+  text-align: center;
+  padding: 48px;
+}
+
+.translation-grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.translation-grid th,
+.translation-grid td {
+  border: 1px solid var(--ev-c-gray-3);
+  padding: 6px 10px;
+  text-align: left;
+  white-space: pre-wrap;
+  max-width: 400px;
+}
+
+.translation-grid th {
+  position: sticky;
+  top: 0;
+  background: var(--color-background-soft);
+  font-weight: 600;
+  z-index: 1;
+}
+
+.translation-grid tr:hover {
+  background: var(--color-background-mute);
+}
+
+.cell-empty {
+  background: rgba(255, 255, 255, 0.03);
+}
