@@ -1,10 +1,5 @@
 import { useMemo, useState, useCallback } from 'react'
-import {
-  useReactTable,
-  getCoreRowModel,
-  flexRender,
-  type ColumnDef
-} from '@tanstack/react-table'
+import { useReactTable, getCoreRowModel, flexRender, type ColumnDef } from '@tanstack/react-table'
 import { Badge, Group } from '@mantine/core'
 import { useTranslationStore } from '../stores/translationStore'
 
@@ -48,7 +43,12 @@ function EditableCell({
   }
 
   return (
-    <span onDoubleClick={() => { setDraft(value); setEditing(true) }}>
+    <span
+      onDoubleClick={() => {
+        setDraft(value)
+        setEditing(true)
+      }}
+    >
       {value || '\u00A0'}
     </span>
   )
@@ -70,17 +70,21 @@ export function TranslationGrid(): React.JSX.Element {
         return (
           <Group gap={6}>
             <span>{col}</span>
-            {isSource && <Badge size="xs" color="blue">SRC</Badge>}
-            {isTarget && <Badge size="xs" color="orange">TGT</Badge>}
+            {isSource && (
+              <Badge size="xs" color="blue">
+                SRC
+              </Badge>
+            )}
+            {isTarget && (
+              <Badge size="xs" color="orange">
+                TGT
+              </Badge>
+            )}
           </Group>
         )
       },
       cell: ({ row, getValue }) => (
-        <EditableCell
-          value={String(getValue() ?? '')}
-          rowIdx={row.index}
-          colName={col}
-        />
+        <EditableCell value={String(getValue() ?? '')} rowIdx={row.index} colName={col} />
       )
     }))
   }, [workbook, sourceCol, targetCols])
@@ -118,10 +122,9 @@ export function TranslationGrid(): React.JSX.Element {
                 const cellValue = cell.getValue()
                 const key = `${row.index}:${cell.column.id}`
                 const isDirty = dirtyCells.has(key)
-                const cls = [
-                  !cellValue ? 'cell-empty' : '',
-                  isDirty ? 'cell-dirty' : ''
-                ].filter(Boolean).join(' ')
+                const cls = [!cellValue ? 'cell-empty' : '', isDirty ? 'cell-dirty' : '']
+                  .filter(Boolean)
+                  .join(' ')
                 return (
                   <td key={cell.id} className={cls || undefined}>
                     {isDirty && <span className="dirty-marker">*</span>}

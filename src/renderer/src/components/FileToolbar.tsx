@@ -68,15 +68,27 @@ export function FileToolbar(): React.JSX.Element {
 
   return (
     <Group gap="sm" mb="sm" align="center">
-      <Button variant="default" onClick={handleOpen} disabled={translating}>열기</Button>
-      <Button variant="default" onClick={handleSave} disabled={!workbook || translating}>저장</Button>
-      <Button variant="default" onClick={handleSaveAs} disabled={!workbook || translating}>다른 이름으로 저장</Button>
-      <Button onClick={handleTranslate} disabled={!canTranslate}>번역 실행</Button>
+      <Button variant="default" onClick={handleOpen} disabled={translating}>
+        열기
+      </Button>
+      <Button variant="default" onClick={handleSave} disabled={!workbook || translating}>
+        저장
+      </Button>
+      <Button variant="default" onClick={handleSaveAs} disabled={!workbook || translating}>
+        다른 이름으로 저장
+      </Button>
+      <Button onClick={handleTranslate} disabled={!canTranslate}>
+        번역 실행
+      </Button>
       {translating && (
         <>
           <Progress value={pct} style={{ flex: 1, minWidth: 120 }} size="lg" />
-          <Text size="sm">{progress?.done ?? 0}/{progress?.total ?? 0}</Text>
-          <Button variant="light" color="red" onClick={handleCancel}>취소</Button>
+          <Text size="sm">
+            {progress?.done ?? 0}/{progress?.total ?? 0}
+          </Text>
+          <Button variant="light" color="red" onClick={handleCancel}>
+            취소
+          </Button>
         </>
       )}
     </Group>

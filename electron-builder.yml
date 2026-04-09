@@ -1,5 +1,5 @@
-appId: com.electron.app
-productName: translate
+appId: com.mimir.translate
+productName: Translate
 directories:
   buildResources: build
 files:

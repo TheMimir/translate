@@ -42,11 +42,23 @@ export function SettingsDialog({ opened, onClose }: Props): React.JSX.Element {
   return (
     <Modal opened={opened} onClose={onClose} title="설정" centered>
       <Stack gap="sm">
-        <TextInput label="LMStudio URL" value={url} onChange={(e) => setUrl(e.currentTarget.value)} />
-        <TextInput label="Model ID" value={modelId} onChange={(e) => setModelId(e.currentTarget.value)} />
+        <TextInput
+          label="LMStudio URL"
+          value={url}
+          onChange={(e) => setUrl(e.currentTarget.value)}
+        />
+        <TextInput
+          label="Model ID"
+          value={modelId}
+          onChange={(e) => setModelId(e.currentTarget.value)}
+        />
         <Group justify="flex-end">
-          <Button variant="light" onClick={handleTest} loading={testing}>연결 테스트</Button>
-          <Button variant="default" onClick={onClose}>취소</Button>
+          <Button variant="light" onClick={handleTest} loading={testing}>
+            연결 테스트
+          </Button>
+          <Button variant="default" onClick={onClose}>
+            취소
+          </Button>
           <Button onClick={handleSave}>저장</Button>
         </Group>
       </Stack>

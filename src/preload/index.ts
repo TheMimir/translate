@@ -19,7 +19,8 @@ const api = {
   }): Promise<Record<string, string>[]> => ipcRenderer.invoke('llm:translateBatch', params),
   cancelBatch: (): Promise<void> => ipcRenderer.invoke('llm:cancelBatch'),
   onTranslateProgress: (cb: (progress: TranslateProgress) => void): (() => void) => {
-    const handler = (_e: Electron.IpcRendererEvent, progress: TranslateProgress): void => cb(progress)
+    const handler = (_e: Electron.IpcRendererEvent, progress: TranslateProgress): void =>
+      cb(progress)
     ipcRenderer.on('translate:progress', handler)
     return () => ipcRenderer.removeListener('translate:progress', handler)
   }

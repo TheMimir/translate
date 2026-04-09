@@ -16,10 +16,19 @@ function App(): React.JSX.Element {
       <Notifications position="top-right" />
       <AppShell header={{ height: 48 }} padding="md">
         <AppShell.Header
-          style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 16px' }}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '0 16px'
+          }}
         >
           <h1 style={{ fontSize: 18, fontWeight: 700, margin: 0 }}>Translate</h1>
-          <ActionIcon variant="subtle" onClick={() => setSettingsOpened(true)} aria-label="Settings">
+          <ActionIcon
+            variant="subtle"
+            onClick={() => setSettingsOpened(true)}
+            aria-label="Settings"
+          >
             ⚙
           </ActionIcon>
         </AppShell.Header>
