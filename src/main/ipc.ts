@@ -1,6 +1,7 @@
 import { ipcMain, dialog, BrowserWindow } from 'electron'
 import { getSettings, setSettings } from './store'
 import { readWorkbook } from './excel'
+import { healthCheck } from './llm'
 import type { Settings, WorkbookData } from '@shared/types'
 
 let currentFilePath: string | null = null
@@ -33,5 +34,10 @@ export function registerIpcHandlers(): void {
     setSettings({ recentFiles: recent })
 
     return data
+  })
+
+  ipcMain.handle('llm:health', async () => {
+    const settings = getSettings()
+    return healthCheck(settings)
   })
 }

@@ -6,7 +6,8 @@ const api = {
   getSettings: (): Promise<Settings> => ipcRenderer.invoke('settings:get'),
   setSettings: (partial: Partial<Settings>): Promise<Settings> =>
     ipcRenderer.invoke('settings:set', partial),
-  openFile: (): Promise<WorkbookData | null> => ipcRenderer.invoke('file:open')
+  openFile: (): Promise<WorkbookData | null> => ipcRenderer.invoke('file:open'),
+  llmHealthCheck: (): Promise<boolean> => ipcRenderer.invoke('llm:health')
 }
 
 if (process.contextIsolated) {

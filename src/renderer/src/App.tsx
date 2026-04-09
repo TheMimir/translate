@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { MantineProvider, AppShell, ActionIcon } from '@mantine/core'
+import { Notifications } from '@mantine/notifications'
 import '@mantine/core/styles.css'
+import '@mantine/notifications/styles.css'
 import { SettingsDialog } from './components/SettingsDialog'
 import { FileToolbar } from './components/FileToolbar'
 import { LanguageSelector } from './components/LanguageSelector'
@@ -11,6 +13,7 @@ function App(): React.JSX.Element {
 
   return (
     <MantineProvider defaultColorScheme="dark">
+      <Notifications position="top-right" />
       <AppShell header={{ height: 48 }} padding="md">
         <AppShell.Header
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 16px' }}

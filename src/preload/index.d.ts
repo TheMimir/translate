@@ -5,6 +5,7 @@ interface TranslateAPI {
   getSettings(): Promise<Settings>
   setSettings(partial: Partial<Settings>): Promise<Settings>
   openFile(): Promise<WorkbookData | null>
+  llmHealthCheck(): Promise<boolean>
 }
 
 declare global {

@@ -29,6 +29,7 @@
     "@tanstack/react-table": "^8.21.3",
     "electron-store": "^11.0.2",
     "exceljs": "^4.4.0",
+    "openai": "^6.34.0",
     "zustand": "^5.0.12"
   },
   "devDependencies": {
